@@ -36,6 +36,7 @@ body {
 	color: var(--text-primary);
 	line-height: 1.6;
 	padding-top: 0;
+	overflow-x: hidden;
 }
 
 /* Navigation */
@@ -63,14 +64,15 @@ body {
 }
 
 .logo {
-	font-size: 1.5rem;
-	font-weight: 700;
-	color: var(--text-primary);
+
+
 	text-decoration: none;
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 	flex-shrink: 0;
+	width: 80px;
+	height: auto;
 }
 
 .logo a {
@@ -120,7 +122,7 @@ body {
 	position: relative;
 }
 
-.has-dropdown > a::after {
+.has-dropdown>a::after {
 	content: "▼";
 	font-size: 0.55rem;
 	margin-left: 6px;
@@ -277,6 +279,7 @@ body {
 	align-items: center;
 	gap: 0.5rem;
 	transition: all 0.2s;
+	min-height: 44px;
 }
 
 .btn-primary:hover {
@@ -294,6 +297,7 @@ body {
 	font-weight: 600;
 	border: 1px solid var(--border);
 	transition: all 0.2s;
+	min-height: 44px;
 }
 
 .btn-secondary:hover {
@@ -319,6 +323,10 @@ body {
 .stat-label {
 	font-size: 0.85rem;
 	color: var(--text-muted);
+}
+
+.hero video {
+	object-fit: cover;
 }
 
 /* Guitar Section */
@@ -811,6 +819,24 @@ body {
 	font-size: 0.95rem;
 }
 
+.feature-image {
+	width: 100%;
+	height: 200px;
+	margin-bottom: 1.5rem;
+	display: block;
+	background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(79, 70, 229, 0.05) 100%);
+	border-radius: 12px;
+	overflow: hidden;
+	object-fit: cover;
+}
+
+.feature-image svg {
+	width: 100%;
+	height: 100%;
+	max-width: 100px;
+	max-height: 100px;
+}
+
 /* Pricing Section */
 .pricing {
 	padding: 6rem 2rem;
@@ -1250,15 +1276,6 @@ footer {
 	color: var(--accent-light);
 }
 
-/* Mobile Menu */
-.mobile-menu-btn {
-	display: none;
-	background: none;
-	border: none;
-	color: var(--text-primary);
-	font-size: 1.5rem;
-	cursor: pointer;
-}
 
 /* ===============================
    MARKET TICKER
@@ -1335,6 +1352,7 @@ footer {
 	0% {
 		transform: translateX(0);
 	}
+
 	100% {
 		transform: translateX(-50%);
 	}
@@ -1408,66 +1426,243 @@ footer {
 	}
 }
 
-@media (max-width: 880px) {
+.ticker-item {
+	font-size: 0.8rem;
+}
 
+.feature-card,
+.pricing-card,
+.testimonial-card {
+	padding: 1rem;
+}
+
+/* Hide mobile CTA on desktop */
+.nav-cta-mobile {
+	display: none;
+}
+
+/* =========================================
+   HAMBURGER SIDEBAR NAVIGATION - Mobile
+   ========================================= */
+
+/* Hamburger button - Right side, 3-line icon */
+.hamburger-menu-btn {
+	display: none;
+	flex-direction: column;
+	gap: 6px;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 8px;
+	z-index: 1004;
+	position: relative;
+}
+
+.hamburger-menu-btn span {
+	display: block;
+	width: 28px;
+	height: 3px;
+	background: var(--text-primary);
+	transition: all 0.3s ease;
+	border-radius: 2px;
+}
+
+/* Hamburger animation to X when open */
+.hamburger-menu-btn.open span:nth-child(1) {
+	transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger-menu-btn.open span:nth-child(2) {
+	opacity: 0;
+}
+
+.hamburger-menu-btn.open span:nth-child(3) {
+	transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Mobile responsive styles */
+@media (max-width: 992px) {
+
+	/* Normal layout - logo left, hamburger right */
+	.nav-container {
+		justify-content: space-between;
+	}
+
+	/* Show hamburger button */
+	.hamburger-menu-btn {
+		display: flex;
+	}
+
+	/* Hide desktop nav and CTA */
 	.nav-links,
 	.nav-cta {
 		display: none;
 	}
 
-	.mobile-menu-btn {
-		display: block;
-	}
-
-	/* Mobile Menu */
-	.nav-links.active {
-		display: flex;
-		flex-direction: column;
-		position: absolute;
-		top: 100%;
+	/* Sidebar overlay */
+	.sidebar-overlay {
+		display: none;
+		position: fixed;
+		top: 0;
 		left: 0;
 		right: 0;
-		background: rgba(13, 13, 13, 0.98);
+		bottom: 0;
+		background: rgba(0, 0, 0, 0.5);
+		z-index: 1000;
+		opacity: 0;
+		transition: opacity 0.3s ease;
+	}
+
+	.sidebar-overlay.active {
+		display: block;
+		opacity: 1;
+	}
+
+	/* Sidebar navigation - slides from RIGHT */
+	.nav-links.sidebar-open {
+		display: flex;
+		flex-direction: column;
+		position: fixed;
+		top: 0;
+		right: -300px;
+		width: 280px;
+		height: 100vh;
+		background: linear-gradient(135deg, rgba(13, 13, 13, 0.98) 0%, rgba(20, 20, 20, 0.98) 100%);
 		backdrop-filter: blur(20px);
-		padding: 0.5rem 0 0 0;
+		padding: 5rem 0 2rem 0;
 		gap: 0;
+		overflow-y: auto;
+		z-index: 1002;
+		border-left: 1px solid var(--accent);
+		box-shadow: -8px 0 24px rgba(0, 0, 0, 0.7);
+		transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
-	.nav-links.active li {
-		border-bottom: 1px solid var(--border);
+	.nav-links.sidebar-open.active {
+		right: 0;
 	}
 
-	.nav-links.active li:last-child {
+	/* Sidebar list items */
+	.nav-links.sidebar-open li {
+		border-bottom: 1px solid rgba(245, 158, 11, 0.1);
+		position: relative;
+	}
+
+	.nav-links.sidebar-open li:last-child {
 		border-bottom: none;
 	}
 
-	.nav-links.active a {
+	/* Sidebar links with better spacing */
+	.nav-links.sidebar-open>li>a {
 		display: block;
-		padding: 1.35rem 2rem;
-		font-size: 1.1rem;
+		padding: 1.25rem 2rem;
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--text-primary);
+		transition: all 0.2s ease;
+		position: relative;
+		letter-spacing: 0.3px;
 	}
 
-	.nav-cta.active {
-		display: block;
+	.nav-links.sidebar-open>li>a:hover {
+		background: rgba(245, 158, 11, 0.15);
+		color: var(--accent);
+		padding-left: 2.5rem;
+	}
+
+	/* Accent line on hover */
+	.nav-links.sidebar-open>li>a:hover::before {
+		content: '';
 		position: absolute;
-		top: 100%;
 		left: 0;
-		right: 0;
-		text-align: center;
-		background: var(--bg-dark);
-		padding: 1.5rem 2rem;
-		border-top: 1px solid var(--border);
+		top: 0;
+		bottom: 0;
+		width: 4px;
+		background: var(--accent);
 	}
 
-	.nav-cta.active span {
+	/* Dropdown styling in sidebar */
+	.nav-links.sidebar-open .has-dropdown>a::after {
+		right: 2rem;
+	}
+
+	.nav-links.sidebar-open .dropdown {
+		background: rgba(0, 0, 0, 0.3);
+		padding: 0.5rem 0;
+		margin: 0;
+	}
+
+	.nav-links.sidebar-open .dropdown li {
+		border-bottom: none;
+	}
+
+	.nav-links.sidebar-open .dropdown a {
+		padding: 0.9rem 2rem 0.9rem 3rem;
+		font-size: 0.9rem;
+		font-weight: 400;
+		color: var(--text-secondary);
+	}
+
+	.nav-links.sidebar-open .dropdown a:hover {
+		color: var(--accent);
+		background: rgba(245, 158, 11, 0.1);
+		padding-left: 3.5rem;
+	}
+
+	/* CTA button inside sidebar as last item - premium design */
+	.nav-cta-mobile {
 		display: block;
+		margin: 1.5rem 2rem 2rem 2rem;
+		padding-top: 1.5rem;
+		border-top: 2px solid var(--accent);
+	}
+
+	.nav-cta-mobile .btn-primary {
+		display: block;
+		width: 100%;
+		text-align: center;
+		padding: 1.1rem 1.5rem;
 		background: var(--accent);
 		color: var(--bg-dark);
-		padding: 1rem;
-		border-radius: 8px;
 		font-weight: 600;
+		font-size: 1rem;
+		border-radius: 8px;
+		transition: all 0.3s ease;
+		box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+		letter-spacing: 0.5px;
 	}
 
+	.nav-cta-mobile .btn-primary:hover {
+		background: var(--accent-light);
+		transform: translateY(-2px);
+		box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+	}
+
+	/* Hide desktop CTA on mobile */
+	.nav-cta {
+		display: none;
+	}
+
+	/* Remove close button display rule */
+
+	/* Mobile dropdowns in sidebar */
+	.has-dropdown .dropdown {
+		position: static;
+		display: none;
+		background: rgba(255, 255, 255, 0.05);
+		margin: 0.5rem 2rem;
+		border-radius: 8px;
+	}
+
+	.has-dropdown.open .dropdown {
+		display: block;
+	}
+
+	.has-dropdown.open>a::after {
+		transform: rotate(180deg);
+	}
+
+	/* Keep existing responsive styles for other elements */
 	.hero {
 		padding: 6rem 1rem 3rem;
 	}
@@ -1549,6 +1744,7 @@ footer {
 		opacity: 0;
 		transform: scale(0.9);
 	}
+
 	to {
 		opacity: 1;
 		transform: scale(1);
@@ -1635,7 +1831,7 @@ footer {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 	z-index: 1000;
 	text-decoration: none;
 	transition: transform 0.2s;
@@ -1648,4 +1844,189 @@ footer {
 .whatsapp-float img {
 	width: 30px;
 	height: 30px;
+}
+
+.cta {
+	padding: 100px 20px 80px;
+	background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+	position: relative;
+	overflow: hidden;
+}
+
+.cta::before {
+	content: '';
+	position: absolute;
+	top: -50%;
+	left: -10%;
+	width: 500px;
+	height: 500px;
+	background: radial-gradient(circle, rgba(255, 179, 0, 0.1) 0%, transparent 70%);
+	border-radius: 50%;
+	filter: blur(80px);
+	pointer-events: none;
+}
+
+.section-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	position: relative;
+	z-index: 1;
+}
+
+.cta-content {
+	text-align: center;
+}
+
+.cta-content h2 {
+	font-size: clamp(32px, 5vw, 56px);
+	font-weight: 700;
+	line-height: 1.2;
+	margin-bottom: 20px;
+	background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.cta-content p {
+	font-size: clamp(16px, 2vw, 20px);
+	color: #a0a0a0;
+	margin-bottom: 40px;
+	max-width: 600px;
+	margin-left: auto;
+	margin-right: auto;
+	line-height: 1.6;
+}
+
+.btn-primary {
+	display: inline-block;
+	padding: 16px 48px;
+	background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+	color: #000000;
+	text-decoration: none;
+	border-radius: 50px;
+	font-size: 18px;
+	font-weight: 600;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 8px 24px rgba(255, 179, 0, 0.3);
+}
+
+.btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 32px rgba(255, 179, 0, 0.4);
+}
+
+.broker-logos-wrapper {
+	margin-top: 80px;
+	padding: 40px 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.broker-logos-wrapper::before {
+	content: 'Trusted by Leading Brokers';
+	display: block;
+	text-align: center;
+	font-size: 14px;
+	font-weight: 600;
+	color: #FFB300;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	margin-bottom: 32px;
+	opacity: 0.8;
+}
+
+.broker-logos-wrapper::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(to right, #1a1a1a 0%, transparent 10%, transparent 90%, #1a1a1a 100%);
+	pointer-events: none;
+	z-index: 2;
+}
+
+.broker-logos {
+	display: flex;
+	gap: 32px;
+	align-items: center;
+	animation: scrollLogos 25s linear infinite;
+	width: max-content;
+}
+
+.broker-logos-wrapper:hover .broker-logos {
+	animation-play-state: paused;
+}
+
+@keyframes scrollLogos {
+	0% {
+		transform: translateX(0);
+	}
+
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+.broker-logos img {
+	height: 80px;
+	width: 120px;
+	min-width: 120px;
+	object-fit: contain;
+	padding: 16px;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 16px;
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	filter: grayscale(1) brightness(0.8);
+	opacity: 0.6;
+	cursor: pointer;
+	backdrop-filter: blur(10px);
+}
+
+.broker-logos img:hover {
+	transform: translateY(-8px) scale(1.05);
+	filter: grayscale(0) brightness(1);
+	opacity: 1;
+	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(255, 179, 0, 0.5);
+	box-shadow: 0 12px 32px rgba(255, 179, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+	.cta {
+		padding: 60px 20px 50px;
+	}
+
+	.btn-primary {
+		padding: 14px 32px;
+		font-size: 16px;
+	}
+
+	.broker-logos-wrapper {
+		margin-top: 50px;
+		padding: 30px 0;
+	}
+
+	.broker-logos {
+		gap: 24px;
+		flex-wrap: wrap;
+	}
+
+	.broker-logos img {
+		height: 80px;
+		width: 120px;
+		min-width: 120px;
+		padding: 12px;
+	}
+}
+
+/* Logo Image Styles */
+.logo img {
+	height: 40px;
+	width: auto;
+	max-width: 150px;
+	object-fit: contain;
 }

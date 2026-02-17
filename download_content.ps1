@@ -1,17 +1,17 @@
 $urls = @(
-"https://www.algotradify.com/",
-"https://www.algotradify.com/About%20us.html",
-"https://www.algotradify.com/Contact%20us.html",
-"https://www.algotradify.com/API%20Services.html",
-"https://www.algotradify.com/apipricing.html",
-"https://www.algotradify.com/Blog.html",
-"https://www.algotradify.com/Payment.html",
-"https://www.algotradify.com/Terms%20and%20condition.html",
-"https://www.algotradify.com/Helpcenter.html",
-"https://www.algotradify.com/refund%20and%20cancellation%20policy.html",
-"https://www.algotradify.com/Disclaimer.html",
-"https://www.algotradify.com/Privacy%20policies.html",
-"https://www.algotradify.com/Grievance%20addressal.html"
+"https://www.Alogotriton.com/",
+"https://www.Alogotriton.com/About%20us.html",
+"https://www.Alogotriton.com/Contact%20us.html",
+"https://www.Alogotriton.com/API%20Services.html",
+"https://www.Alogotriton.com/apipricing.html",
+"https://www.Alogotriton.com/Blog.html",
+"https://www.Alogotriton.com/Payment.html",
+"https://www.Alogotriton.com/Terms%20and%20condition.html",
+"https://www.Alogotriton.com/Helpcenter.html",
+"https://www.Alogotriton.com/refund%20and%20cancellation%20policy.html",
+"https://www.Alogotriton.com/Disclaimer.html",
+"https://www.Alogotriton.com/Privacy%20policies.html",
+"https://www.Alogotriton.com/Grievance%20addressal.html"
 )
 
 foreach ($url in $urls) {

@@ -144,7 +144,7 @@ let compressor = null;
 
 function getAudioContext() {
    if (!audioCtx) {
-      audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       // Add compressor to prevent clipping and reduce pops
       compressor = audioCtx.createDynamicsCompressor();
       compressor.threshold.value = -24;
@@ -372,28 +372,44 @@ document.querySelectorAll('.chord-btn').forEach(btn => {
    });
 });
 
-document.getElementById('soundToggle').addEventListener('click', function () {
-   soundEnabled = !soundEnabled;
-   this.classList.toggle('active', soundEnabled);
-   // Initialize audio context when enabling sound
-   if (soundEnabled) {
-      getAudioContext();
-   }
-});
+// Guitar controls - only initialize if elements exist
+const soundToggle = document.getElementById('soundToggle');
+const clearBtn = document.getElementById('clearBtn');
+const playBtn = document.getElementById('playBtn');
+const songSelect = document.getElementById('songSelect');
 
-document.getElementById('clearBtn').addEventListener('click', () => {
-   stopSong();
-   clearNotes();
-});
+if (soundToggle) {
+   soundToggle.addEventListener('click', function () {
+      soundEnabled = !soundEnabled;
+      this.classList.toggle('active', soundEnabled);
+      // Initialize audio context when enabling sound
+      if (soundEnabled) {
+         getAudioContext();
+      }
+   });
+}
 
-document.getElementById('playBtn').addEventListener('click', playSong);
+if (clearBtn) {
+   clearBtn.addEventListener('click', () => {
+      stopSong();
+      clearNotes();
+   });
+}
 
-document.getElementById('songSelect').addEventListener('change', function () {
-   changeSong(this.value);
-});
+if (playBtn) {
+   playBtn.addEventListener('click', playSong);
+}
 
-// Initialize
-initFretboard();
+if (songSelect) {
+   songSelect.addEventListener('change', function () {
+      changeSong(this.value);
+   });
+}
+
+// Initialize fretboard only if it exists
+if (document.querySelector('.fretboard-grid')) {
+   initFretboard();
+}
 
 // Pre-initialize audio context on first user interaction
 document.addEventListener('click', function initAudio() {
@@ -403,31 +419,106 @@ document.addEventListener('click', function initAudio() {
    once: true
 });
 
-// Mobile menu toggle
-const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-const navLinks = document.querySelector('.nav-links');
-const navCta = document.querySelector('.nav-cta');
+// =========================================
+// HAMBURGER SIDEBAR NAVIGATION - Mobile
+// =========================================
+document.addEventListener('DOMContentLoaded', function () {
+   console.log('🔍 Hamburger sidebar navigation loading...');
 
-mobileMenuBtn.addEventListener('click', () => {
-   const isOpen = navLinks.classList.toggle('active');
-   navCta.classList.toggle('active', isOpen);
-   mobileMenuBtn.textContent = isOpen ? '✕' : '☰';
+   const hamburger = document.querySelector('.hamburger-menu-btn');
+   const navLinks = document.querySelector('.nav-links');
 
-   // Dynamically position CTA below nav-links
-   if (isOpen) {
+   // Debug: Log what we found
+   console.log('Elements found:', {
+      hamburger: !!hamburger,
+      navLinks: !!navLinks
+   });
+
+   // Create overlay
+   const overlay = document.createElement('div');
+   overlay.className = 'sidebar-overlay';
+   document.body.appendChild(overlay);
+   console.log('✅ Overlay created');
+
+   if (!navLinks) {
+      console.error('❌ CRITICAL: navLinks not found!');
+      return;
+   }
+
+   if (!hamburger) {
+      console.error('❌ hamburger-menu-btn not found in DOM!');
+      return;
+   }
+
+   console.log('✅ Hamburger sidebar navigation initialized');
+
+   // Open sidebar
+   function openSidebar() {
+      console.log('📂 Opening sidebar from RIGHT...');
+      hamburger.classList.add('open');
+      navLinks.classList.add('sidebar-open');
+      overlay.classList.add('active');
+      // Small delay for smooth animation
       setTimeout(() => {
-         const navLinksHeight = navLinks.offsetHeight;
-         navCta.style.top = `calc(100% + ${navLinksHeight}px)`;
+         navLinks.classList.add('active');
+         console.log('📂 Sidebar opened');
       }, 10);
    }
-});
 
-// Close mobile menu when clicking a link
-navLinks.querySelectorAll('a').forEach(link => {
-   link.addEventListener('click', () => {
+   // Close sidebar
+   function closeSidebar() {
+      console.log('📁 Closing sidebar...');
+      hamburger.classList.remove('open');
       navLinks.classList.remove('active');
-      navCta.classList.remove('active');
-      mobileMenuBtn.textContent = '☰';
+      overlay.classList.remove('active');
+      setTimeout(() => {
+         navLinks.classList.remove('sidebar-open');
+      }, 300);
+      console.log('📁 Sidebar closed');
+   }
+
+   // Hamburger button click
+   if (hamburger) {
+      hamburger.addEventListener('click', openSidebar);
+   }
+
+   // Close on overlay click
+   overlay.addEventListener('click', closeSidebar);
+
+   // Close on any navigation link click (except dropdown items)
+   navLinks.querySelectorAll('a').forEach(link => {
+      if (!link.closest('.dropdown')) {
+         link.addEventListener('click', function () {
+            closeSidebar();
+         });
+      }
+   });
+
+   // Mobile dropdown toggle
+   const dropdownLinks = document.querySelectorAll('.has-dropdown > a');
+   dropdownLinks.forEach(link => {
+      link.addEventListener('click', function (e) {
+         if (window.innerWidth <= 992) {
+            e.preventDefault();
+            const parent = this.parentElement;
+
+            // Close other dropdowns
+            document.querySelectorAll('.has-dropdown').forEach(dd => {
+               if (dd !== parent) dd.classList.remove('open');
+            });
+
+            parent.classList.toggle('open');
+         }
+      });
+   });
+
+   // Close sidebar on window resize to desktop
+   window.addEventListener('resize', function () {
+      if (window.innerWidth > 992) {
+         closeSidebar();
+         // Close all dropdowns
+         document.querySelectorAll('.has-dropdown').forEach(dd => dd.classList.remove('open'));
+      }
    });
 });
 
@@ -485,4 +576,7 @@ document.querySelectorAll('.billing-option').forEach(btn => {
 });
 
 // Add transition to price element
-document.getElementById('proPrice').style.transition = 'all 0.15s ease';
+const proPriceEl = document.getElementById('proPrice');
+if (proPriceEl) {
+   proPriceEl.style.transition = 'all 0.15s ease';
+}
